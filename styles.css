@@ -1240,6 +1240,7 @@ a.contact-card:hover .contact-arrow { color: var(--accent); transform: translate
 .copy-btn svg { width: 14px; height: 14px; }
 .copy-btn:hover { color: var(--accent); border-color: rgba(94, 234, 212, 0.32); background: rgba(94, 234, 212, 0.07); }
 .copy-btn.copied { color: var(--accent); border-color: rgba(94, 234, 212, 0.45); background: rgba(94, 234, 212, 0.1); }
+.no-js .copy-btn { display: none; }
 .contact-note {
   margin-top: 22px;
   max-width: 62ch;
