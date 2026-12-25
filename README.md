@@ -13,8 +13,8 @@ A single static page with an editorial **Paper & Cobalt** design — no framewor
 | `index.html` | All page content, metadata and structured data |
 | `styles.css` | Design tokens, layout, components and responsive styles |
 | `script.js` | Reveal-on-scroll, scroll-spy, copy-email button |
-| `assets/` | Self-hosted fonts, product screenshots, OG image, icons |
-| `fonts/` | Space Grotesk, Inter and JetBrains Mono (variable WOFF2, self-hosted) |
+| `assets/` | Product screenshots, OG image, favicon, apple-touch icon |
+| `assets/fonts/` | Space Grotesk, Inter and JetBrains Mono (variable WOFF2, self-hosted) |
 | `404.html` | Branded not-found page (self-contained, works on preview and custom domain) |
 | `robots.txt` / `sitemap.xml` | Search engine basics |
 | `site.webmanifest` | Basic PWA manifest |
