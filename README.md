@@ -18,6 +18,7 @@ A single static page — no framework, no build step, no analytics, no cookies.
 | `robots.txt` / `sitemap.xml` | Search engine basics |
 | `site.webmanifest` | Basic PWA manifest |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
+| `.github/workflows/pages.yml` | GitHub Actions workflow that deploys the site to Pages |
 
 ## Run locally
 
@@ -36,7 +37,7 @@ Then open `http://localhost:4173`.
 - Copy lives directly in `index.html`.
 - Colours and spacing are CSS custom properties at the top of `styles.css`.
 - Project screenshots live in `assets/work/` (1280×800 JPG).
-- After editing, commit and push to `main` — GitHub Pages redeploys automatically.
+- After editing, commit and push to `main` — the GitHub Actions workflow in `.github/workflows/pages.yml` redeploys the site automatically.
 
 ## Credits
 
