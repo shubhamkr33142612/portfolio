@@ -22,18 +22,18 @@
             revealObserver.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
       reveals.forEach(function (el) { revealObserver.observe(el); });
     }
   }
 
-  /* Scroll spy for rail + mobile nav */
+  /* Scroll spy for top nav + mobile chip nav */
   var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a[href^="#"], .mobile-nav a[href^="#"]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"], .mobile-nav a[href^="#"]'));
 
   function setActive(id) {
     navLinks.forEach(function (link) {
-      var active = link.getAttribute('href') === '#' + id;
+      var active = id !== null && link.getAttribute('href') === '#' + id;
       link.classList.toggle('active', active);
       if (active) {
         link.setAttribute('aria-current', 'location');
@@ -48,7 +48,7 @@
     ticking = false;
     if (!sections.length) return;
     var marker = window.innerHeight * 0.32;
-    var current = sections[0].id;
+    var current = null;
     sections.forEach(function (section) {
       if (section.getBoundingClientRect().top <= marker) current = section.id;
     });
@@ -73,24 +73,28 @@
   if (copyBtn && navigator.clipboard) {
     var copyLabel = copyBtn.querySelector('[data-copy-label]');
     var originalLabel = copyLabel ? copyLabel.textContent : '';
+    var originalAria = copyBtn.getAttribute('aria-label') || 'Copy email address';
     var resetTimer = null;
 
     copyBtn.addEventListener('click', function () {
       var email = copyBtn.getAttribute('data-copy-email');
+      var setState = function (label, aria, copied) {
+        copyBtn.classList.toggle('copied', !!copied);
+        if (copyLabel) copyLabel.textContent = label;
+        copyBtn.setAttribute('aria-label', aria);
+      };
       var done = function () {
-        copyBtn.classList.add('copied');
-        if (copyLabel) copyLabel.textContent = 'Copied';
+        setState('Copied', 'Email address copied to clipboard', true);
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(function () {
-          copyBtn.classList.remove('copied');
-          if (copyLabel) copyLabel.textContent = originalLabel;
+          setState(originalLabel, originalAria, false);
         }, 1800);
       };
       var fail = function () {
-        if (copyLabel) copyLabel.textContent = 'Select';
+        setState('Select', 'Copy failed — select the email address manually', false);
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(function () {
-          if (copyLabel) copyLabel.textContent = originalLabel;
+          setState(originalLabel, originalAria, false);
         }, 1800);
       };
 
