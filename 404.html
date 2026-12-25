@@ -79,7 +79,16 @@
     <p class="code">Error 404</p>
     <h1>This page doesn&rsquo;t exist.</h1>
     <p>The link may be broken or the page may have moved. Head back to the portfolio to keep browsing.</p>
-    <a class="btn" href="/">Back to withshubham.com <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="/" data-home>Back to withshubham.com <span aria-hidden="true">&rarr;</span></a>
   </main>
+  <script>
+    // Keep the home button working on both the GitHub Pages preview path
+    // and the final custom domain root.
+    (function () {
+      if (location.hostname.slice(-10) === '.github.io') {
+        document.querySelectorAll('a[data-home]').forEach(function (a) { a.setAttribute('href', '/portfolio/'); });
+      }
+    })();
+  </script>
 </body>
 </html>
